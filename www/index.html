@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#0f1b2a" />
+<title>WardNotes</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>WardNotes</h1>
+          <br/><small>Ward Record Book</small>
+        </div>
+      </div>
+      <div class="flex gap-8">
+        <button class="icon-btn" id="btnSearchToggle" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="search-wrap" id="searchWrap">
+      <input type="text" id="searchInput" placeholder="Search bed, patient, consultant or details…" />
+    </div>
+  </div>
+
+  <!-- Scrollable views -->
+  <div class="views">
+
+    <!-- RECORDS -->
+    <section class="view active" data-view="records">
+      <div class="section-title">Patient Records</div>
+      <div class="btn-row mt-8" style="margin-bottom:14px;">
+        <button class="btn btn-secondary btn-sm" id="btnPrint">Print</button>
+        <button class="btn btn-secondary btn-sm" id="btnPdf">Export PDF</button>
+        <button class="btn btn-ghost btn-sm" id="btnAddManual">+ Add manually</button>
+      </div>
+      <div id="recordsTableWrap" class="table-scroll"></div>
+      <div id="recordsEmpty" class="empty-state" style="display:none;">
+        <div class="glyph">&#128203;</div>
+        No records yet. Tap the mic below to add your first ward entry by voice, or add one manually.
+      </div>
+    </section>
+
+    <!-- VOICE RECORD -->
+    <section class="view" data-view="record">
+      <div class="section-title">Voice Entry</div>
+      <div class="card voice-panel">
+        <div class="orb-wrap" id="orbWrap">
+          <span class="orb-ring"></span>
+          <span class="orb-ring"></span>
+          <span class="orb-ring"></span>
+          <button class="orb" type="button" aria-label="Start or stop recording">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3z" stroke="currentColor" stroke-width="2"/><path d="M19 11a7 7 0 01-14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="voice-status" id="voiceStatus">Tap the mic to start recording</div>
+        <div class="voice-hint">Recording keeps going until you tap it again — say the field names in any order.</div>
+        <div class="transcript-box" id="liveTranscript">Say things like: “bed number 4, patient name Rakesh Sharma, primary consultant Yatin Sagwekar, details fever since 2 days”</div>
+        <div class="btn-row mt-16">
+          <span class="chip chip-bed">Bed Number</span>
+          <span class="chip chip-patient">Patient Name</span>
+          <span class="chip chip-consultant">Primary Consultant</span>
+          <span class="chip chip-details">Details</span>
+        </div>
+      </div>
+      <div class="small-note text-center">Every field is editable before it's saved, so a misheard word never goes on record by accident.</div>
+    </section>
+
+    <!-- DICTIONARY -->
+    <section class="view" data-view="dictionary">
+      <div class="section-title">Voice Dictionary</div>
+      <div class="card">
+        <div class="small-note" style="margin-bottom:12px;">
+          Add words the voice recognizer often mishears (medicine names, doctor names, ward terms) so they're
+          auto-corrected every time. Doctor names are already pre-loaded.
+        </div>
+        <div class="field">
+          <label>Misheard word or phrase</label>
+          <input type="text" id="dictWrong" placeholder="e.g. azithro" />
+        </div>
+        <div class="field">
+          <label>Correct spelling</label>
+          <input type="text" id="dictRight" placeholder="e.g. Azithromycin" />
+        </div>
+        <button class="btn btn-primary btn-block" id="dictAddBtn">Add to dictionary</button>
+      </div>
+      <div class="section-title">Saved Corrections</div>
+      <div class="card" id="dictList"></div>
+    </section>
+
+    <!-- BACKUP / SETTINGS -->
+    <section class="view" data-view="backup">
+      <div class="section-title">Backup &amp; Data</div>
+      <div class="card">
+        <div class="small-note" style="margin-bottom:14px;">
+          Records are stored only on this phone. Export a backup regularly, or before switching devices.
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btnExportBackup">Export backup (.json)</button>
+          <label class="btn btn-ghost" style="cursor:pointer;">
+            Import backup
+            <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="small-note" style="margin-bottom:12px;">Danger zone</div>
+        <button class="btn btn-danger btn-block" id="btnClearAll">Clear all records on this phone</button>
+      </div>
+      <div class="small-note text-center">WardNotes v1.0</div>
+    </section>
+
+  </div>
+
+  <!-- Bottom navigation -->
+  <div class="bottomnav">
+    <button class="navbtn active" data-nav="records">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h10M7 13h10M7 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Records</span>
+    </button>
+    <button class="navbtn" data-nav="dictionary">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11a2 2 0 012 2v14l-7-3-7 3V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Dictionary</span>
+    </button>
+    <button class="navbtn fab" id="fabNew">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3z" stroke="currentColor" stroke-width="2"/><path d="M19 11a7 7 0 01-14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Record</span>
+    </button>
+    <button class="navbtn" data-nav="backup">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Backup</span>
+    </button>
+  </div>
+
+  <!-- Edit / new-entry modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h2 class="modal-title" id="modalTitle">New ward entry</h2>
+      <div class="field">
+        <label>Bed Number</label>
+        <input type="text" id="f_bed" placeholder="e.g. 12" />
+      </div>
+      <div class="field">
+        <label>Patient Name</label>
+        <input type="text" id="f_patient" placeholder="Patient's full name" />
+      </div>
+      <div class="field">
+        <label>Primary Consultant</label>
+        <input type="text" id="f_consultant" list="doctorList" placeholder="Consulting doctor" />
+        <datalist id="doctorList"></datalist>
+      </div>
+      <div class="field">
+        <label>Details</label>
+        <textarea id="f_details" placeholder="Clinical notes, plan, updates…"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="modalClose">Cancel</button>
+        <button class="btn btn-primary" id="modalSave" style="flex:1;">Save record</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="libs/jspdf.umd.min.js"></script>
+<script src="libs/jspdf.plugin.autotable.min.js"></script>
+<script src="libs/speech-recognition-plugin.js" onerror="console.warn('Voice plugin bundle not found — voice input will be unavailable until the app is rebuilt with node_modules present.')"></script>
+<script src="app.js"></script>
+</body>
+</html>

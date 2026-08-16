@@ -1,0 +1,24 @@
+{
+  "doctors": [
+    "Dr Yatin Sagwekar",
+    "Dr Chaitanya",
+    "Dr Bharat",
+    "Dr Poonam",
+    "Dr Sonali Gautam",
+    "Dr Dipak Bhangale"
+  ],
+  "corrections": {
+    "yatin sagwekar": "Dr Yatin Sagwekar",
+    "yatin": "Dr Yatin Sagwekar",
+    "sagwekar": "Dr Yatin Sagwekar",
+    "chaitanya": "Dr Chaitanya",
+    "bharat": "Dr Bharat",
+    "poonam": "Dr Poonam",
+    "sonali gautam": "Dr Sonali Gautam",
+    "sonali": "Dr Sonali Gautam",
+    "gautam": "Dr Sonali Gautam",
+    "dipak bhangale": "Dr Dipak Bhangale",
+    "dipak": "Dr Dipak Bhangale",
+    "bhangale": "Dr Dipak Bhangale"
+  }
+}

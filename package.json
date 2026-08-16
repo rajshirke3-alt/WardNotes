@@ -1,0 +1,20 @@
+{
+  "name": "wardnotes",
+  "version": "1.0.0",
+  "description": "WardNotes - voice enabled ward record book for Android",
+  "private": true,
+  "scripts": {
+    "prepare-libs": "node scripts/copy-libs.js",
+    "sync": "npm run prepare-libs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor-community/speech-recognition": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4"
+  }
+}

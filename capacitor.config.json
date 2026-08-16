@@ -1,0 +1,15 @@
+{
+  "appId": "com.wardnotes.app",
+  "appName": "WardNotes",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#0F1B2A",
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "SpeechRecognition": {
+      "androidPermissionRationale": "WardNotes needs the microphone to record ward notes by voice."
+    }
+  }
+}
